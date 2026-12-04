@@ -9,6 +9,7 @@
       defaultProvider = "ollama";
       defaultModel = "qwen3.5:9b";
       defaultThinkingLevel = "medium";
+      hideThinkingBlock = true;
     };
 
     models = {
@@ -52,13 +53,12 @@
       };
     };
 
-    # Optional: global instructions for Pi.
     context = ''
-      Be terse. Do only what's requested.
-      Treat questions and investigations as read-only. Edit only when explicitly asked to implement.
-      Keep changes scoped. Don't narrate, pad responses, or suggest follow-up work.
-      Ask only when blocked or before destructive/system-level actions.
-      Never build, test, rebuild, or commit unless requested.
+      Resolve relative paths from the project root.
+      Be terse; do only what's requested.
+      Investigations are read-only; edit only when asked to implement.
+      Ask only when blocked or before destructive/privileged operations.
+      No narration, filler, or unsolicited suggestions.
     '';
   };
 }
