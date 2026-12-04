@@ -21,6 +21,7 @@
     ./home/yazi
     ./home/mime.nix
     ./home/ollama.nix
+    ./home/pi-coding-agent.nix
   ];
 
   home.packages = with pkgs; [
