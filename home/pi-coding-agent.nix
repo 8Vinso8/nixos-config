@@ -10,6 +10,17 @@
       defaultModel = "qwen3.5:9b";
       defaultThinkingLevel = "medium";
       hideThinkingBlock = true;
+
+      compaction = {
+        enabled = true;
+        reserveTokens = 200000;
+
+        modelOverrides = {
+          "ollama/qwen3.5:9b" = {
+            reserveTokens = 13000;
+          };
+        };
+      };
     };
 
     models = {
