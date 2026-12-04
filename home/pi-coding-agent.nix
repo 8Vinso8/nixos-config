@@ -54,12 +54,7 @@
 
     # Optional: global instructions for Pi.
     context = ''
-      - Never commit or push changes unless explicitly requested.
-      - Do not run builds after every small change.
-      - Do not run nixos-rebuild unless explicitly requested.
-      - Inspect existing configuration before modifying it.
-      - Prefer minimal, focused changes.
-      - Do not overwrite unrelated user changes.
+      Be concise. Investigate before acting. Only edit files when explicitly asked to implement or fix something. Keep changes within scope. Ask before destructive or system-level actions.
     '';
   };
 }
