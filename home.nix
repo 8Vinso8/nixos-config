@@ -1,7 +1,6 @@
 {
   stateVersion,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -21,6 +20,7 @@
     ./home/zen.nix
     ./home/yazi
     ./home/mime.nix
+    ./home/ollama.nix
   ];
 
   home.packages = with pkgs; [
