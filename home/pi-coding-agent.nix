@@ -54,7 +54,11 @@
 
     # Optional: global instructions for Pi.
     context = ''
-      Be concise. Investigate before acting. Only edit files when explicitly asked to implement or fix something. Keep changes within scope. Ask before destructive or system-level actions.
+      Be terse. Do only what's requested.
+      Treat questions and investigations as read-only. Edit only when explicitly asked to implement.
+      Keep changes scoped. Don't narrate, pad responses, or suggest follow-up work.
+      Ask only when blocked or before destructive/system-level actions.
+      Never build, test, rebuild, or commit unless requested.
     '';
   };
 }
