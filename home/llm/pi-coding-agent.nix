@@ -1,4 +1,4 @@
-{ ... }:
+{ ollamaContextLength, ... }:
 
 {
 
@@ -47,7 +47,7 @@
                 "image"
               ];
 
-              contextWindow = 131072;
+              contextWindow = ollamaContextLength;
               maxTokens = 8192;
 
               thinkingLevelMap = {

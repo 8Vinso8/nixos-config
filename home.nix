@@ -20,12 +20,10 @@
     ./home/zen.nix
     ./home/yazi
     ./home/mime.nix
-    ./home/ollama.nix
-    ./home/pi-coding-agent.nix
+    ./home/llm
   ];
 
   home.packages = with pkgs; [
-    opencode
     boxflat
     ed-odyssey-materials-helper
     edmarketconnector

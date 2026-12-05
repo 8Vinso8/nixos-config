@@ -1,4 +1,4 @@
-{ ... }:
+{ ollamaContextLength, ... }:
 
 {
   services.ollama = {
@@ -6,7 +6,7 @@
     acceleration = "rocm";
     environmentVariables = {
       OLLAMA_MAX_LOADED_MODELS = "1";
-      OLLAMA_CONTEXT_LENGTH = "131072";
+      OLLAMA_CONTEXT_LENGTH = toString ollamaContextLength;
     };
   };
 }
