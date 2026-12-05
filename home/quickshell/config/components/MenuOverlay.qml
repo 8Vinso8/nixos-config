@@ -1,10 +1,10 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
-import Quickshell.Wayland
+import Quickshell.Hyprland
 import ".."
 
-PanelWindow {
+FloatingWindow {
     id: rootWindow
 
     property bool shown: false
@@ -23,6 +23,14 @@ PanelWindow {
     signal deleteRequested(int index)
     signal copyRequested
     signal closedAndHidden
+
+    title: "Quickshell Menu"
+    implicitWidth: cardWidth
+    implicitHeight: cardHeight
+    maximumSize: Qt.size(cardWidth, cardHeight)
+
+    color: "transparent"
+    visible: shown || card.opacity > 0
 
     Component.onCompleted: open()
 
@@ -44,31 +52,15 @@ PanelWindow {
     function close() {
         if (!rootWindow.shown)
             return;
+
         rootWindow.shown = false;
         unloadTimer.restart();
     }
 
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: rootWindow.shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-
-    anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true
-    }
-
-    color: "transparent"
-    exclusiveZone: 0
-    visible: rootWindow.shown || card.opacity > 0
-
-    TapHandler {
-        onTapped: eventPoint => {
-            const pos = eventPoint.position;
-            if (pos.x < card.x || pos.x > card.x + card.width || pos.y < card.y || pos.y > card.y + card.height) {
-                rootWindow.close();
-            }
-        }
+    HyprlandFocusGrab {
+        active: rootWindow.shown
+        windows: [rootWindow]
+        onCleared: rootWindow.close()
     }
 
     FocusScope {
@@ -115,9 +107,7 @@ PanelWindow {
 
         Rectangle {
             id: card
-            anchors.centerIn: parent
-            width: rootWindow.cardWidth
-            height: rootWindow.cardHeight
+            anchors.fill: parent
             radius: 16
             color: Theme.base
             border.color: Theme.border
@@ -128,10 +118,17 @@ PanelWindow {
             scale: rootWindow.shown ? 1.0 : 0.95
 
             Behavior on opacity {
-                NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+                NumberAnimation {
+                    duration: 150
+                    easing.type: Easing.OutCubic
+                }
             }
+
             Behavior on scale {
-                NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+                NumberAnimation {
+                    duration: 160
+                    easing.type: Easing.OutCubic
+                }
             }
 
             Row {
@@ -154,7 +151,9 @@ PanelWindow {
                         border.width: 1
 
                         Behavior on border.color {
-                            ColorAnimation { duration: 150 }
+                            ColorAnimation {
+                                duration: 150
+                            }
                         }
 
                         Row {
@@ -255,3 +254,4 @@ PanelWindow {
         }
     }
 }
+

@@ -23,6 +23,20 @@ hl.layer_rule({
 })
 
 hl.window_rule({
+    name = "quickshell-menu",
+    match = {
+        class = "^org\\.quickshell$",
+        initial_title = "^Quickshell Menu$",
+    },
+    float = true,
+    center = true,
+    decorate = false,
+    border_size = 0,
+    rounding = 0,
+    no_shadow = true,
+})
+
+hl.window_rule({
   name = "scrolling-full-width",
   match = {
     class = "^zen-beta$",
