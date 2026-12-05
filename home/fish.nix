@@ -64,5 +64,6 @@ in
     eza
     fd
     bat
+    ripgrep
   ];
 }
