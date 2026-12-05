@@ -44,8 +44,6 @@ hl.config({
     enabled = true,
   },
   input = {
-    kb_layout    = "us,ru",
-    kb_options   = "grp:alt_shift_toggle,caps:super",
     repeat_rate  = 25,
     repeat_delay = 350,
     follow_mouse = 2,

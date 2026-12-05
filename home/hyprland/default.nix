@@ -7,7 +7,6 @@
     playerctl
     hyprshot
     cliphist
-    hyprland-per-window-layout
     ddc-brightness
     toggle-audio
     toggle-microphone
@@ -51,6 +50,7 @@
     "animations".content = ./configs/animations.lua;
     "binds".content = ./configs/binds.lua;
     "envvars".content = ./configs/envvars.lua;
+    "keyboard-layout".content = ./configs/keyboard-layout.lua;
   };
 
   xdg.configFile."wallpapers/wallpaper-2k.png".source = ../wallpapers/wallpaper-2k.png;
