@@ -4,10 +4,8 @@
   home.packages = with pkgs; [
     wl-clipboard
     libnotify
-    wev
     playerctl
     hyprshot
-    ddcutil
     cliphist
     hyprland-per-window-layout
     ddc-brightness

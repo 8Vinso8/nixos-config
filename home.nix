@@ -25,7 +25,6 @@
   ];
 
   home.packages = with pkgs; [
-    antigravity-cli
     opencode
     boxflat
     ed-odyssey-materials-helper
