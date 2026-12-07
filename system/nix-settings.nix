@@ -19,4 +19,7 @@
     dates = "daily";
     options = "--delete-older-than 7d";
   };
+
+  nix.settings.max-substitution-jobs = 32;
+  nix.settings.http-connections = 50;
 }
