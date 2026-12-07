@@ -8,7 +8,7 @@ import "../../components"
 SystemItem {
     id: root
 
-    property bool active: false
+    readonly property bool active: Inhibit.active
 
     // Нативный Wayland-протокол zwp_idle_inhibitor_v1
     IdleInhibitor {
@@ -30,6 +30,6 @@ SystemItem {
     }
 
     TapHandler {
-        onTapped: root.active = !root.active
+        onTapped: Inhibit.active = !Inhibit.active
     }
 }
