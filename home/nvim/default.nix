@@ -31,6 +31,9 @@ let
           p.toml
           p.vim
           p.qmljs
+          p.html
+          p.css
+          p.javascript
         ]))
       ];
 
@@ -42,6 +45,8 @@ let
         fd
         gcc
         kdePackages.qtdeclarative
+        vscode-langservers-extracted
+        typescript-language-server
       ];
 
       settings.config_directory = ./config;
