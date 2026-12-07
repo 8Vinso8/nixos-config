@@ -21,7 +21,6 @@
     ./home/yazi
     ./home/mime.nix
     ./home/llm
-    ./home/helium.nix
   ];
 
   home.packages = with pkgs; [
