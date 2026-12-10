@@ -60,7 +60,7 @@
     frame_timing=1
 
     # VRR FPS cap (162 FPS for 165Hz, toggleable to unlimited with Shift_L+F1)
-    fps_limit=162,0
+    #fps_limit=162,0
     show_fps_limit
 
     # Keybinds
