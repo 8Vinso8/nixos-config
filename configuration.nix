@@ -79,14 +79,13 @@
   programs.dconf.enable = true;
 
   services.udisks2.enable = true;
-  services.fstrim.enable = true;
 
   documentation.nixos.enable = false;
 
   time.timeZone = "Asia/Vladivostok";
   i18n.defaultLocale = "ru_RU.UTF-8";
 
-  fileSystems."/".options = [ "noatime" ];
+  fileSystems."/".options = [ "noatime" "compress=zstd" ];
 
   system.stateVersion = stateVersion;
 }
