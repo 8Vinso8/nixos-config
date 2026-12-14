@@ -10,8 +10,5 @@
         PROTON_FSR4_UPGRADE = "1";
       };
     };
-    extraCompatPackages = with pkgs; [
-      proton-ge-bin
-    ];
   };
 }

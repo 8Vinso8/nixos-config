@@ -31,6 +31,7 @@
     qbittorrent
     pavucontrol
     telegram-desktop
+    update-proton-ge
   ];
 
   xdg.userDirs = {
