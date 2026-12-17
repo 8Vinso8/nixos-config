@@ -1,10 +1,11 @@
-{ ollamaContextLength, ... }:
+{ pkgs, ollamaContextLength, ... }:
 
 {
 
   programs.pi-coding-agent = {
     enable = true;
 
+    extraPackages = [ pkgs.nodejs ];
     settings = {
       defaultProvider = "ollama";
       defaultModel = "qwen3.5:9b";
@@ -16,6 +17,10 @@
         reserveTokens = 16384;
         keepRecentTokens = 8000;
       };
+
+      packages = [
+        "npm:pi-web-access"
+      ];
     };
 
     models = {
