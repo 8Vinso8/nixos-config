@@ -13,13 +13,8 @@
 
       compaction = {
         enabled = true;
-        reserveTokens = 200000;
-
-        modelOverrides = {
-          "ollama/qwen3.5:9b" = {
-            reserveTokens = 13000;
-          };
-        };
+        reserveTokens = 16384;
+        keepRecentTokens = 8000;
       };
     };
 
