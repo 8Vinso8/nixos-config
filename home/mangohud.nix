@@ -51,6 +51,17 @@
     cpu_stats
     cpu_temp
     cpu_mhz
+    core_load
+    core_load_change
+    cpu_load_value=50,90
+    cpu_load_color=a6e3a1,f9e2af,f38ba8
+
+    # VRM MOS temp (gigabyte_wmi hwmon, temp5).
+    # Label is a separate row entry, and exec renders the value in the next
+    # table cell on the same row (exec outputs are right-aligned in ~4 chars,
+    # so a long single-string value would be clipped).
+    custom_text=VRM
+    exec=for h in /sys/class/hwmon/hwmon*; do read -r n < "$h/name" 2>/dev/null || continue; if [ "$n" = gigabyte_wmi ]; then read -r v < "$h/temp5_input" && printf '%d°C' $(( (v + 500) / 1000 )); break; fi; done
     ram
 
     # 3. FPS & Frametime
